@@ -1,0 +1,50 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+ifstream fin("fill.in");
+ofstream fout("fill.out");
+
+int n, i,k,v[101][101],j,x,y,m,a[101],cnt;///cnt - nr de continente
+
+int Fill(int x, int y)
+{
+    v[x][y]=2; ///coloram zona
+    if(x-1!=0 && v[x-1][y]==1)
+        Fill(x-1,y); ///daca spre NORD este zona de uscat necolorata ne vom deplasa
+    if(x+1<=n && v[x+1][y]==1)
+        Fill(x+1,y); ///daca spre SUD este zona de uscat necolorata continuam colorarea
+    if(y-1>0 && v[x][y-1]==1)
+        Fill(x,y-1); ///daca spre VEST este zona de uscat necolorata continuam colorarea
+    if(y+1<=m && v[x][y+1]==1)
+        Fill(x,y+1); ///daca spre EST este zona de uscat necolorata continuam colorarea
+
+}
+
+/// v - harta planetei v[i][j]==1 daca este uscat 0 in caz contrar
+int main()
+{
+
+
+    fin>>n>>m; ///citim dimensiunea
+    for(i=1; i<=n; i++)
+        for(j=1; j<=m; j++)
+            fin>>v[i][j]; ///citim harta
+    cnt=0; /// initial 0 continente
+
+    ///parcurgem matricea
+    for(i=1; i<=n; i++)
+        for(j=1; j<=m; j++)
+            if(v[i][j]==1) ///verificam daca exista zone de uscat necolorate
+            {
+                cnt++;     ///crestem contorul
+                Fill(i,j); ///coloram incepand cu i,j;
+            }
+
+    fout<<cnt;
+
+
+
+    return 0;
+}
+
+

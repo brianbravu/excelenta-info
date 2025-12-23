@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main()
+{
+    int n, max1=0;
+    string s, r;
+    map<string, int> mp;
+    map<string, int>::iterator itr;
+    cin>>n;
+    for(int i=0;i<n;i++)
+    {
+        cin>>s;
+        mp[s]++;/// frecventa prenumelui s creste cu 1
+    }
+    ///cout<<mp.rbegin()->first<<endl;
+    for(itr=mp.begin();itr!=mp.end();itr++)
+    {
+        ///cout<<itr->first<<" "<<itr->second<<endl;
+        if(max1<itr->second)
+        {
+            max1=itr->second;
+            r=itr->first;
+        }
+        else if (max1==itr->second)
+        {
+            if(r>itr->first) r=itr->first;
+        }
+    }
+    cout<<r;
+    return 0;
+}

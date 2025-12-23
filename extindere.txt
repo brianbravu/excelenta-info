@@ -1,0 +1,21 @@
+# include <bits/stdc++.h>
+using namespace std;
+
+ifstream f("extindere.in");
+ofstream g("extindere.out");
+
+int n;
+
+bool cautare(long long n)
+{
+    return __builtin_popcountll(n-1)&1;
+}
+
+int main()
+{
+    f >> n;
+
+    g<<cautare(n)+1;
+
+    return 0;
+}

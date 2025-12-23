@@ -1,0 +1,39 @@
+#include <iostream>
+
+#include <string.h>
+
+using namespace std;
+
+
+int main()
+
+{
+
+    char s[100], v[50],*p,a=' ';
+
+    cin.get(s,100); //citim sirul
+
+    v[0]=s[0]; //copiem primul caracter
+
+    int ct=1;
+
+    p=strchr(s,a); //cautam primul spatiu
+
+    while(p)
+
+    {
+
+        v[ct++]=*(p+1); //retinem in vector
+
+        p=strchr(p+1,a); //cautam mai departe
+
+    }
+
+    v[ct]='\0'; //este indispensabil sa nu punem terminator la sir
+
+    cout<<v;
+
+    return 0;
+
+
+}

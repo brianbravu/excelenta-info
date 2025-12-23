@@ -1,0 +1,154 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+ifstream fin("walle.in");
+ofstream fout("walle.out");
+struct portal
+{
+    int x;
+    int y;
+    int val;
+};
+void leeportal();
+void lee();
+void afis();
+bool cond(portal p1, portal p2);
+int n, m, a[505][505],dx[]= {0,0,-1,1},dy[]= {-1,1,0,0},t,xfinal,yfinal,xstart,ystart;
+char b[505][505];
+vector <portal> v;
+
+int main()
+{
+    fin >> n >> m >> t;
+    for(int i = 1; i <= n ; i++)
+        for(int j = 1; j <= m ; j++)
+        {
+            fin >> b[i][j];
+            switch(b[i][j])
+            {
+            case '#':
+                a[i][j] = -1;
+                break;
+            case 'P':
+                v.push_back({i,j,0});
+                break;
+            case 'E':
+                xfinal = i, yfinal = j, b[i][j] = '.';
+                break;
+            case 'W':
+                xstart = i, ystart = j;
+            }
+        }
+    for(int i = 0; i <= n + 1; i++)
+        b[i][0] = b[i][m+1] = '#';
+    for(int i = 0; i <= m + 1; i++)
+        b[0][i] = b[n+1][i] = '#';
+    for(int i = 0; i < v.size(); i++)
+    {
+        leeportal();
+        v[i].val = a[v[i].x][v[i].y]-1;
+        if(v[i].val == -1)v[i].val = INT_MAX;
+    }
+    sort(v.begin(),v.end(),cond);
+    memset(a,0,sizeof(a));
+    lee();
+    afis();
+    fout << a[xfinal][yfinal] - 1;
+
+
+    return 0;
+
+}
+void leeportal()
+{
+    queue <pair<int,int>> q;
+    a[xfinal][yfinal] = 1;
+    q.push(make_pair(xfinal,yfinal));
+    while(!q.empty())
+    {
+        int x = q.front().first;
+        int y = q.front().second;
+        for(int dir = 0; dir < 4; dir++)
+        {
+            int new_x = x + dx[dir];
+            int new_y = y + dy[dir];
+            if(b[new_x][new_y] == '+' && (a[x][y] + t + 1 < a[new_x][new_y] || a[new_x][new_y] == 0))
+            {
+                a[new_x][new_y] = a[x][y] + t + 1;
+                q.push(make_pair(new_x,new_y));
+            }
+            else if(b[new_x][new_y] == '.' && (a[x][y] + 1 < a[new_x][new_y] || a[new_x][new_y] == 0))
+            {
+                a[new_x][new_y] = a[x][y] + 1;
+                q.push(make_pair(new_x,new_y));
+            }
+            else if(b[new_x][new_y] == 'P' && (a[x][y] + 1 < a[new_x][new_y] || a[new_x][new_y] == 0))
+            {
+                a[new_x][new_y] = a[x][y] + 1;
+            }
+
+
+
+        }
+        q.pop();
+    }
+}
+void lee()
+{
+    queue <pair<int,int>> q;
+    a[xstart][ystart] = 1;
+    q.push(make_pair(xstart,ystart));
+    while(!q.empty())
+    {
+        int x = q.front().first;
+        int y = q.front().second;
+        for(int dir = 0; dir < 4; dir++)
+        {
+            int new_x = x + dx[dir];
+            int new_y = y + dy[dir];
+            if(b[new_x][new_y] == '+' && (a[x][y] + t + 1 < a[new_x][new_y] || a[new_x][new_y] == 0))
+            {
+                a[new_x][new_y] = a[x][y] + t + 1;
+                q.push(make_pair(new_x,new_y));
+            }
+            else if(b[new_x][new_y] == '.' && (a[x][y] + 1 < a[new_x][new_y] || a[new_x][new_y] == 0))
+            {
+                a[new_x][new_y] = a[x][y] + 1;
+                q.push(make_pair(new_x,new_y));
+            }
+            else if(b[new_x][new_y] == 'P')
+            {
+                for(auto port : v)
+                {
+                    if(port.x != new_x || port.y != new_y)
+                    {
+                        if(a[port.x][port.y] > a[x][y] + 1 || a[port.x][port.y] == 0)
+                        {
+                            a[port.x][port.y] = a[x][y] + 1 ;
+                            q.push(make_pair(port.x,port.y));
+                        }
+                        break;
+                    }
+
+                }
+
+            }
+
+
+        }
+        q.pop();
+    }
+}
+bool cond(portal p1, portal p2)
+{
+    return p1.val > p2.val;
+}
+void afis()
+{
+    for(int i = 1 ; i <= n; i++,cout<<'\n')
+        for(int j = 1 ; j <= m; j++)
+            printf("%3d ",a[i][j]);
+    cout<<'\n';
+}
+
+

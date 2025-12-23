@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32413.511
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "exponentiere matrice", "exponentiere matrice.vcxproj", "{5D588D3D-D0F8-484A-BDC9-0F89813662B7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Debug|x64.ActiveCfg = Debug|x64
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Debug|x64.Build.0 = Debug|x64
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Debug|x86.ActiveCfg = Debug|Win32
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Debug|x86.Build.0 = Debug|Win32
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Release|x64.ActiveCfg = Release|x64
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Release|x64.Build.0 = Release|x64
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Release|x86.ActiveCfg = Release|Win32
+		{5D588D3D-D0F8-484A-BDC9-0F89813662B7}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BF3EC15D-02F2-4EB7-9D15-59EC5AFFBE14}
+	EndGlobalSection
+EndGlobal

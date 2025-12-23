@@ -1,0 +1,132 @@
+
+<p class = 'main_p'>3. Aplicatii geometrice elementare</p>
+<p>
+<b>3.1. Sa se verifice daca un punct A(x, y) se gaseste in interiorul unui cerc cu centrul in origine si raza r.
+<br>Solutie: </b>
+Un punct se gaseste in interiorul cercului de raza r cu centrul in origine daca: $ x^2 + y ^2 \le r^2 $
+</p>
+<p>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">interior_cerc</span>(<span style="color: #008800; font-weight: bold">struct</span> punct A, <span style="color: #333399; font-weight: bold">int</span> raza){
+   <span style="color: #008800; font-weight: bold">return</span> A.x <span style="color: #333333">*</span> A.x <span style="color: #333333">+</span> A.y <span style="color: #333333">*</span> A.y <span style="color: #333333">&lt;=</span> raza <span style="color: #333333">*</span> raza; 
+}
+</pre></div>
+<br></p>
+<p>
+<b>Observatii:</b><br>
+1. Daca originea cercului nu este in originea sistemului de coordonate, ci intr-un punct ($ x_0, y_0 $) se poate face o translatie a coordonatelor ($ x = x - x_0, y = y - y_0 $)si se aplica solutia precedenta.<br>
+2. Daca $ x^2 + y ^2 = r^2 $ atunci punctul se afla pe circumferinta cercului.
+</p>
+<p>
+<b>3.2. Se dau coordonatele a n puncte in plan si q intrebari. La fiecare intrebare se precizeaza dimensiunea unei raze a unui cerc cu centrul in origine si
+ trebuie sa se precizeze numarul de puncte continut de cercul cu raza data.
+<br>Date de intrare: </b> Fisierul <b>punctepecerc.in</b> contine pe prima linie numerele naturale n si q ($ 1 \le q, n \le 10^5 $ ). 
+Pe fiecare din urmatoarele n linii se gasesc perechi de numerele naturale $x_i, y_i (-10^9 \le x_i, y_i \le 10^9)$ reprezentand coordonatele punctelor. 
+Pe fiecare din urmatoarele q linii se gaseste un numar natural r ($ 1 \le r \le 10^9 $)reprezentand raza unui cerc cu centrul in origine.<br>
+<b>Date de iesire: </b> Fisierul <b>punctepecerc.out</b> va contine q linii fiecare linie continand raspunsul la o intrebare.<br>
+<b>Exemplu: </b> <br>
+<table>
+<tr>
+<td>
+<p>
+<b>punctepecerc.in</b><br>
+5 2<br>
+1 1<br>
+2 2<br>
+3 3<br>
+-1 -1<br>
+4 4<br>
+3<br>
+10</p>
+</td>
+<td valign=top><p><b>punctepecerc.out</b><br>
+3<br>5
+</p>
+</td>
+</tr>
+</table>
+<br><b>Solutie: </b> O solutie de complexitate O(n * q) care pentru fiecare raza verifica cu un algoritm brute-force cate puncte sunt situate in interiorul cercului nu va obtine punctaj maxim.<br><br>
+Solutia eficienta presupune precalcularea tuturor distantelor $ {x_i}^2 + {y_i}^2 $ si stocarea acestora intr-un vector d[]. Se sorteaza vectorul d si pentru fiecare raza $r_i$ se calculeaza cu o cautare binara
+cate valori d[i] $ \le r_i$.<br>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>; i <span style="color: #333333">&lt;=</span> n; i<span style="color: #333333">++</span>) {
+     in <span style="color: #333333">&gt;&gt;</span> x <span style="color: #333333">&gt;&gt;</span> y;
+     d[i] <span style="color: #333333">=</span> x <span style="color: #333333">*</span> x <span style="color: #333333">+</span> y <span style="color: #333333">*</span> y; 
+}
+
+sort(d <span style="color: #333333">+</span> <span style="color: #0000DD; font-weight: bold">1</span>, d <span style="color: #333333">+</span> n <span style="color: #333333">+</span> <span style="color: #0000DD; font-weight: bold">1</span>);
+
+<span style="color: #008800; font-weight: bold">for</span>(<span style="color: #333399; font-weight: bold">int</span> i <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>; i <span style="color: #333333">&lt;=</span> q; i<span style="color: #333333">++</span>){
+   in <span style="color: #333333">&gt;&gt;</span> r;
+   <span style="color: #888888">//cautare binara pentru pozitia</span>
+   <span style="color: #888888">//celui mai mare element din d &lt;= r</span>
+   out <span style="color: #333333">&lt;&lt;</span> bs(<span style="color: #0000DD; font-weight: bold">1</span>, n, r) <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;</span><span style="color: #666666; font-weight: bold; background-color: #fff0f0">\n</span><span style="background-color: #fff0f0">&quot;</span>;
+}
+</pre></div>
+</p>
+<p>
+<b>3.3. Se da un cerc cu raza r si centrul in origine. Sa se determine cate puncte laticeale (puncte de coordonate întregi) se gasesc pe circummferinta cercului.
+<br>
+Solutie: 
+</b> Conform celor afirmate anterior un punct de coordonate (x, y) se va afla pe circumferinta cercului cu centrul in origine si cu raza r daca $x^2 + y^2 = r ^ 2 $. 
+Vom verifica pentru fiecare x cu proprietatea ca $ 0 \le x^2 \le r^2 $ daca diferenta $r^2 - x^2$ este patrat perfect. Daca gasim o asemenea valoare vom avea 4 puncte laticeale aflate pe circumferinta: (x, y), (x, -y), (-x,y) si (-x,-y).
+Exceptie daca x = 0 sau y = 0 avem numai doua puncte.<br>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%">ans <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+<span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> x <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">0</span>; x <span style="color: #333333">*</span> x <span style="color: #333333">&lt;=</span> r; x<span style="color: #333333">++</span>) {
+     y <span style="color: #333333">=</span> r <span style="color: #333333">*</span> r <span style="color: #333333">-</span> x <span style="color: #333333">*</span> x;
+     <span style="color: #008800; font-weight: bold">if</span>(e_patrat_perfect(y)){<span style="color: #888888">//gasiti o implementare eficienta pt subprogram</span>
+        <span style="color: #008800; font-weight: bold">if</span>(x <span style="color: #333333">==</span> <span style="color: #0000DD; font-weight: bold">0</span> or y <span style="color: #333333">==</span> <span style="color: #0000DD; font-weight: bold">0</span>) ans <span style="color: #333333">=</span> ans <span style="color: #333333">+</span> <span style="color: #0000DD; font-weight: bold">2</span>;
+        <span style="color: #008800; font-weight: bold">else</span> ans <span style="color: #333333">=</span> ans <span style="color: #333333">+</span> <span style="color: #0000DD; font-weight: bold">4</span>;
+     }
+}
+
+cout <span style="color: #333333">&lt;&lt;</span> ans;
+</pre></div>
+
+</p>
+<p>
+<b>3.4. Să se determine numărul de puncte de coordonate întregi prin care trece segmentul determinat de
+punctele (0, 0) şi (M, N). De exemplu, pentru M = 9 şi N = 12 pe segment vor fi 4 puncte de
+coordonate întregi. </b>
+</p>
+<p>
+<img src = "image/07.jpg" style="height:150px;margin-right:10px;float:left">
+Putem considera doar cazurile în care 0 <= N <= M, daca N = 0 atunci evident avem M + 1 puncte
+pe segment. Astfel trebuie să rezolvăm doar cazul în care 1 <= N <= M.<br><br>
+Evident că orice punct (x, y) pentru a fi pe segmentul nostru trebuie să satisfacă ecuaţia y = M / N * x. 
+Această ecuaţie are ca soluţie un număr natural doar dacă M * x se divide cu N, de aici dacă D = cmmdc(N, M) atunci x se divide cu N/D, deci x de forma k * N/D => y = k * M/D. <br><br>
+Pentru ca punctul (x, y) să aparţină segmentului, trebuie ca 0 <= x <= N şi 0 <= y <= M astfel 0 <= k <= D. Deci numărul
+de puncte de pe un segment de la (0, 0) la (N, M) este egal cu <b>cel mai mare divizor comun al numerelor M şi N la care adăugăm 1 </b>. Putem determina acest număr în complexitate în O(log (N +
+M)). 
+</p>
+
+<p>
+<b>3.5. Sa se verifice daca un punct D se gaseste in interiorul triunghiului ABC</b>
+</p>
+<p><img src = "image/08.jpg" style="height:100px;margin-right:10px;float:left">
+Punctul se afla in interiorul triunghiului daca parcurgand laturile triunghiului in ordinea A -> B -> C -> A punctul de se afla in stanga tuturor segmentelor sau daca parcurgem in sens invers totdeauna in dreapta laturilor.</p>
+<br>
+<p>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">if</span>((intoarce(a, b, d) <span style="color: #333333">==</span> intoarce(b, c, d) and intoarce(b, c, d) <span style="color: #333333">==</span> intoarce(c, a, d)) or (contine(a, b, d) or contine(b,c,d) or contine(a, c, d)))
+        out <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;INSIDE&quot;</span>;
+    <span style="color: #008800; font-weight: bold">else</span>
+        out <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;OUTSIDE&quot;</span>;
+</pre></div>
+
+</p>
+<p>
+<b>3.6. Se dau trei puncte A, B, D si o serie de N puncte in plan ($P_1$, $P_2$, ... $P_n$). Sa se gaseasca un punct $P_i$ astfel incat punctul D sa fie in interiorul triunghiului AB$P_i$</b><br><br>
+Se parcurg cele n puncte si pentru fiecare punct $ P_i $ se verifica daca punctul D se afla de aceeasi parte a segmentelor AB, BP si PA. Daca se gaseste un astfel de punct se afiseaza coordonatele acestuia. 
+</p>
+<p>
+<b>3.7. Se dau doua puncte A si B  si o serie de N puncte  ($P_1$, $P_2$, ... $P_n$). Sa se gaseasca un punct $P_i$ astfel incat sa nu existe niciun alt punct in interiorul triunghiului AB$P_i$<br>
+<img src = "image/09.jpg" style="width:250px;margin-right:10px;float:left">Solutie: </b> Vom incerca pe rand punctele. Sa presupunem ca am ajuns la punctul $P_i$. Vom putea exclude punctele situate in stanga dreptei A$P_i$ si punctele situate in dreapta dreptei B$P_i$. Pastram celelalte puncte. Vom lua urmatorul punct care nu a fost exclus
+si procedam identic. Vom continua algoritmul pana cand vom gasi un punct in care am exclus toate celelalte puncte.
+</p>
+<p>
+<b>3.8. Se dau o serie de N puncte in plan ($P_1$, $P_2$, ... $P_n$). Sa se determine daca acestea formeaza un poligon convex.</b>
+</p>
+<p>
+<b>3.9. Se dau o serie de N puncte in plan ($P_1$, $P_2$, ... $P_n$). Sa se determine daca punctul D se gaseste in interiorul poligonului convex determinat de punctele date.</b>
+</p>
+<p>
+<b>3.10. Se dau o serie de N puncte in plan ($P_1$, $P_2$, ... $P_n$). Sa se determine daca punctul D se gaseste in interiorul poligonului concav determinat de punctele date.</b>
+</p>
